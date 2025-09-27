@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModel="clr-namespace:ProveedoresApp.ViewModels"
+             xmlns:model="clr-namespace:ProveedoresApp.Models"
+             x:Class="ProveedoresApp.Views.ProveedorView"
+             Title="Proveedores">
+
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="#FFFFFFCC"/>
+            <Setter Property="TextColor" Value="#333333"/>
+            <Setter Property="HeightRequest" Value="40"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#333333"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="HeightRequest" Value="42"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <viewModel:ProveedorViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FDE2E4" Offset="0.0"/>
+            <GradientStop Color="#FAD2E1" Offset="0.5"/>
+            <GradientStop Color="#FFE5EC" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*" Padding="18">
+        <Frame Grid.Row="0"
+               BackgroundColor="#FFFFFFCC"
+               CornerRadius="22"
+               Padding="18"
+               HasShadow="True"
+               BorderColor="#FFD6E0">
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="8">
+
+                <Label Text="Nombre" Grid.Row="0" Grid.Column="0" VerticalTextAlignment="Center"/>
+                <Entry Text="{Binding ProveedorSeleccionado.Nombre}" Grid.Row="0" Grid.Column="1" Placeholder="Nombre del proveedor"/>
+
+                <Label Text="Empresa" Grid.Row="1" Grid.Column="0" VerticalTextAlignment="Center"/>
+                <Entry Text="{Binding ProveedorSeleccionado.Empresa}" Grid.Row="1" Grid.Column="1" Placeholder="Empresa"/>
+
+                <Label Text="Teléfono" Grid.Row="2" Grid.Column="0" VerticalTextAlignment="Center"/>
+                <Entry Text="{Binding ProveedorSeleccionado.Telefono}" Grid.Row="2" Grid.Column="1" Keyboard="Telephone" Placeholder="0000-0000"/>
+
+                <Label Text="Email" Grid.Row="3" Grid.Column="0" VerticalTextAlignment="Center"/>
+                <Entry Text="{Binding ProveedorSeleccionado.Email}" Grid.Row="3" Grid.Column="1" Keyboard="Email" Placeholder="correo@dominio.com"/>
+
+                <Label Text="Dirección" Grid.Row="4" Grid.Column="0" VerticalTextAlignment="Center"/>
+                <Entry Text="{Binding ProveedorSeleccionado.Direccion}" Grid.Row="4" Grid.Column="1" Placeholder="Dirección"/>
+
+                <Label Text="Activo" Grid.Row="5" Grid.Column="0" VerticalTextAlignment="Center"/>
+                <Switch IsToggled="{Binding ProveedorSeleccionado.Activo}" Grid.Row="5" Grid.Column="1"/>
+
+                <HorizontalStackLayout Grid.Row="6" Grid.ColumnSpan="2" Spacing="10" HorizontalOptions="Center" Margin="0,6,0,0">
+                    <Button Text="Nuevo"    Command="{Binding CrearProveedorCommand}"    BackgroundColor="#FFAFCC"/>
+                    <Button Text="Guardar"  Command="{Binding GuardarProveedorCommand}"  BackgroundColor="#FFC8DD"/>
+                    <Button Text="Eliminar" Command="{Binding EliminarProveedorCommand}" BackgroundColor="#F4A3B4"/>
+                </HorizontalStackLayout>
+
+                <BoxView Grid.Row="7" Grid.ColumnSpan="2" HeightRequest="1" Color="#FFD6E0" Margin="0,8,0,0"/>
+            </Grid>
+        </Frame>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding ProveedorCollection}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding ProveedorSeleccionado}">
+            <CollectionView.EmptyView>
+                <Label Text="Sin proveedores aún"
+                       HorizontalOptions="Center"
+                       Margin="0,20"
+                       TextColor="#555" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Proveedor">
+                    <Frame Margin="0,8"
+                           Padding="12"
+                           BackgroundColor="#FFFFFFCC"
+                           CornerRadius="18"
+                           HasShadow="True"
+                           BorderColor="#FFD6E0">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding Empresa}" FontSize="12"/>
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="{Binding Telefono}" FontSize="12"/>
+                                <Label Text="{Binding Email}" FontSize="12"/>
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding Direccion}" FontSize="12"/>
+                            <Label Text="{Binding Activo, StringFormat='Activo: {0}'}" FontSize="12"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
